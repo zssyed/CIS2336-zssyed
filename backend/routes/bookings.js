@@ -39,10 +39,29 @@ router.post("/", (req, res) => {
   if (!roomId || !clubName || !date || !startTime || !endTime || !purpose) {
     return res.status(400).json({ error: "All fields are required." });
   }
-
+  // Extra validation: the room must exist and the end time must come after the start time
+  const rooms = readData("rooms.json");
+  if (!rooms.some((r) => r.id === roomId)) {
+    return res.status(400).json({ error: "That room does not exist." });
+  }
+  if (endTime <= startTime) {
+    return res.status(400).json({ error: "End time must be after start time." });
+  }
   // 3. Read the current bookings from bookings.json
   const bookings = readData("bookings.json");
-
+  // Prevent double-booking: same room, same date, overlapping times
+  const conflict = bookings.some(
+    (b) =>
+      b.roomId === roomId &&
+      b.date === date &&
+      startTime < b.endTime &&
+      endTime > b.startTime
+  );
+  if (conflict) {
+    return res
+      .status(409)
+      .json({ error: "That room is already booked during this time." });
+  }
   // 4. Create a new booking object with a unique id
   const newBooking = {
     id: Date.now().toString(),
