@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Room | UH Student Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">UH Student Center</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html" class="active" aria-current="page">Book a Room</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <h1>Book a Room</h1>
+    <p class="subtitle">Fill out the form to reserve a meeting room for your club.</p>
+
+    <div class="form-card">
+      <form id="booking-form">
+
+        <div class="form-group">
+          <label for="room-select">Room</label>
+          <select id="room-select" name="roomId" required>
+            <option value="">-- Select a room --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="club-name">Club Name</label>
+          <input type="text" id="club-name" name="clubName" placeholder="e.g. Chess Club" required />
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <div class="time-row">
+          <div class="form-group">
+            <label for="start-time">Start Time</label>
+            <input type="time" id="start-time" name="startTime" required />
+          </div>
+          <div class="form-group">
+            <label for="end-time">End Time</label>
+            <input type="time" id="end-time" name="endTime" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="purpose">Purpose</label>
+          <textarea id="purpose" name="purpose" placeholder="Briefly describe the reason for booking..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Reserve Room</button>
+      </form>
+    </div>
+    <p id="form-status" class="status-message" role="status"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

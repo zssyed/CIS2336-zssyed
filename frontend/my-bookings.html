@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings | UH Student Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">UH Student Center</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book a Room</a></li>
+      <li><a href="my-bookings.html" class="active" aria-current="page">My Bookings</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <h1>My Bookings</h1>
+    <p class="subtitle">View and manage your existing room reservations.</p>
+    <div id="bookings-list">
+      <p>Loading bookings...</p>
+    </div>
+    <p id="booking-status" class="status-message" role="status"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

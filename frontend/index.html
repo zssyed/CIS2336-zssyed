@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UH Room Booking</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">UH Student Center</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="booking.html">Book a Room</a></li>
+      <li><a href="my-bookings.html">My Bookings</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <h1>Meeting Rooms</h1>
+    <p class="subtitle">Welcome to the University of Houston Student Center. Compare room capacity, equipment, and food policies before booking.</p>
+    <div id="room-list">
+      <p>Loading rooms...</p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>
